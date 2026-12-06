@@ -396,6 +396,35 @@
             transform: translateY(-1px);
         }
 
+        .btn-danger-outline {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            padding: 10px 16px;
+            border-radius: 11px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.22s;
+        }
+
+        .btn-danger-outline:hover:not(:disabled) {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fecaca;
+            border-color: rgba(239, 68, 68, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger-outline:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
         /* بطاقة القياس والحالة الجانبية */
         .hero-telemetry {
             background: var(--bg-void);
@@ -797,6 +826,7 @@
             font-size: 0.92rem;
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
+            color-scheme: dark;
         }
 
         .f-input:focus {
@@ -805,6 +835,157 @@
         }
 
         .f-input option { background: #0d1117; }
+
+        /* تنسيق حقل التاريخ (Calendar Date Picker) */
+        .date-field-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .date-field-wrap input[type="date"] {
+            padding-left: 42px;
+            cursor: pointer;
+        }
+
+        .date-field-wrap input[type="date"]::-webkit-calendar-picker-indicator {
+            position: absolute;
+            left: 12px;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            opacity: 0.85;
+            filter: invert(66%) sepia(61%) saturate(464%) hue-rotate(110deg) brightness(94%) contrast(92%);
+        }
+
+        /* ==========================================================================
+           [05-A] بطاقة حالة الطلب، مؤقت 72 ساعة، التراجع، ومعلومات التواصل
+           ========================================================================== */
+        .receipt-box {
+            background: linear-gradient(155deg, rgba(16, 185, 129, 0.08), rgba(10, 14, 21, 0.96));
+            border: 1px solid var(--stroke-emerald);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .receipt-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--emerald-light);
+            font-weight: 800;
+            font-size: 0.96rem;
+        }
+
+        .receipt-top i {
+            font-size: 1.25rem;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .timer-72-card {
+            background: #06090e;
+            border: 1px solid var(--stroke-gold);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .timer-72-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .timer-72-clock {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 6px 0;
+            direction: ltr;
+        }
+
+        .timer-72-sub {
+            font-size: 0.78rem;
+            color: var(--text-mid);
+            line-height: 1.55;
+        }
+
+        .contact-support-card {
+            background: rgba(9, 13, 20, 0.85);
+            border: 1px solid var(--stroke-dim);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-support-title {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-support-title i {
+            color: var(--emerald-light);
+        }
+
+        .contact-channels-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .contact-chip-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--stroke-dim);
+            color: var(--text-hi);
+            text-decoration: none;
+            font-size: 0.79rem;
+            font-weight: 600;
+            transition: all 0.2s;
+            min-width: 0;
+        }
+
+        .contact-chip-link:hover {
+            border-color: var(--stroke-emerald);
+            background: rgba(16, 185, 129, 0.09);
+            color: var(--emerald-light);
+        }
+
+        .contact-chip-link span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .receipt-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 4px;
+        }
 
         /* ==========================================================================
            [05-B] تنسيق واجهة الحساب المرتب والمتناسق (Account Profile UI)
@@ -1307,6 +1488,7 @@
             .hero-heading { font-size: 1.78rem; }
             .attachment-btns { grid-template-columns: 1fr; }
             .account-actions-grid { grid-template-columns: 1fr; }
+            .contact-channels-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1444,7 +1626,7 @@
                         <span class="chip-status live">متاح للطلب</span>
                     </div>
                     <h3>طلب تطوير تطبيق أو موقع إلكتروني</h3>
-                    <p>حوّل فكرتك إلى منتج رقمي متكامل مع خيارات الربط السحابي (Firebase)، لوحات التحكم الإدارية، وتحديد مدة الإنجاز بدقة.</p>
+                    <p>حوّل فكرتك إلى منتج رقمي متكامل مع خيارات الربط السحابي (Firebase)، لوحات التحكم الإدارية، وتحديد موعد التسليم بدقة.</p>
                 </div>
                 <span class="tile-link">فتح نموذج الطلب <i class="fa-solid fa-arrow-left"></i></span>
             </div>
@@ -1565,13 +1747,15 @@
                 <button class="modal-close-btn" onclick="closeModal('modal-app-request')"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-scroll">
-                <form id="app-request-form" class="form-layout" onsubmit="handleAppRequestSubmit(event)">
-                    <div class="f-group"><label>الاسم الكامل</label><input type="text" id="app-req-name" class="f-input" required placeholder="أدخل اسمك الكامل"></div>
-                    <div class="f-group"><label>البريد الإلكتروني</label><input type="email" id="app-req-email" class="f-input" required placeholder="name@example.com"></div>
-                    <div class="f-group"><label>رقم الهاتف</label><input type="tel" id="app-req-phone" class="f-input" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required placeholder="05XXXXXXXX"></div>
+                <form id="app-request-form" action="https://api.web3forms.com/submit" method="POST" class="form-layout" onsubmit="handleAppRequestSubmit(event)">
+                    <input type="hidden" name="access_key" value="ed8a490e-486c-4f87-8ed7-1ab4bc8bae18">
+                    <input type="hidden" name="subject" value="طلب تصميم وتطوير مشروع جديد - KHBSR">
+                    <div class="f-group"><label>الاسم الكامل</label><input type="text" id="app-req-name" name="name" class="f-input" required placeholder="أدخل اسمك الكامل"></div>
+                    <div class="f-group"><label>البريد الإلكتروني</label><input type="email" id="app-req-email" name="email" class="f-input" required placeholder="name@example.com"></div>
+                    <div class="f-group"><label>رقم الهاتف</label><input type="tel" id="app-req-phone" name="phone" class="f-input" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required placeholder="05XXXXXXXX"></div>
                     <div class="f-group">
                         <label>فكرة المشروع</label>
-                        <select id="app-req-idea" class="f-input" required>
+                        <select id="app-req-idea" name="idea" class="f-input" required>
                             <option value="" disabled selected>اختر نوع المشروع</option>
                             <option value="تطبيق هاتفي">تطبيق هاتفي</option>
                             <option value="موقع الكتروني">موقع إلكتروني</option>
@@ -1581,7 +1765,7 @@
                     </div>
                     <div class="f-group">
                         <label>المستخدمون</label>
-                        <select id="app-req-users" class="f-input" required>
+                        <select id="app-req-users" name="users" class="f-input" required>
                             <option value="" disabled selected>اختر نوع المستخدمين</option>
                             <option value="عام">عام</option>
                             <option value="خاص">خاص</option>
@@ -1589,7 +1773,7 @@
                     </div>
                     <div class="f-group">
                         <label>لوحة تحكم خاصة بالتطبيق</label>
-                        <select id="app-req-dashboard" class="f-input" required>
+                        <select id="app-req-dashboard" name="dashboard" class="f-input" required>
                             <option value="" disabled selected>اختر الإجابة</option>
                             <option value="نعم">نعم</option>
                             <option value="لا">لا</option>
@@ -1597,7 +1781,7 @@
                     </div>
                     <div class="f-group">
                         <label>قاعدة بيانات Firebase</label>
-                        <select id="app-req-firebase" class="f-input" required>
+                        <select id="app-req-firebase" name="firebase" class="f-input" required>
                             <option value="" disabled selected>اختر الإجابة</option>
                             <option value="نعم">نعم</option>
                             <option value="لا">لا</option>
@@ -1605,17 +1789,74 @@
                     </div>
                     <div class="f-group">
                         <label>ربطه بموقع إلكتروني</label>
-                        <select id="app-req-linksite" class="f-input" required>
+                        <select id="app-req-linksite" name="linksite" class="f-input" required>
                             <option value="" disabled selected>اختر الإجابة</option>
                             <option value="نعم">نعم</option>
                             <option value="لا">لا</option>
                         </select>
                     </div>
-                    <div class="f-group full"><label>مدة إنتاج التطبيق</label><input type="text" id="app-req-duration" class="f-input" required placeholder="مثال: أسبوعين، شهر، شهرين..."></div>
+                    <div class="f-group full">
+                        <label>تاريخ التسليم المطلوب (التقويم)</label>
+                        <div class="date-field-wrap" onclick="const d=document.getElementById('app-req-duration'); if(d.showPicker) d.showPicker(); else d.focus();">
+                            <input type="date" id="app-req-duration" name="delivery_date" class="f-input" required>
+                        </div>
+                    </div>
+                    <div class="f-group full">
+                        <label>وصف التطبيق / المشروع</label>
+                        <textarea id="app-req-description" name="description" class="f-input" rows="4" required placeholder="اشرح فكرة التطبيق أو الموقع بالتفصيل، وأهم الصفحات والمميزات التي ترغب في إضافتها..."></textarea>
+                    </div>
                     <div class="f-group full"><button type="submit" id="app-req-submit-btn" class="btn-emerald" style="width:100%;justify-content:center;"><i class="fa-solid fa-paper-plane"></i> إرسال طلب المشروع</button></div>
                 </form>
-                <div id="app-req-success-msg" style="display:none;background:rgba(16,185,129,0.12);border:1px solid var(--stroke-emerald);color:#34d399;padding:20px;border-radius:14px;text-align:center;font-weight:700;">
-                    تم إرسال طلبك بنجاح! سنقوم بالتواصل معك قريباً.
+
+                <!-- حالة ما بعد الإرسال: مؤقت 72 ساعة + تراجع + معلومات التواصل -->
+                <div id="app-req-success-msg" class="receipt-box" style="display:none;">
+                    <div class="receipt-top">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <div>تم إرسال طلب مشروعك بنجاح!</div>
+                            <div style="font-size:0.83rem;font-weight:500;color:var(--text-mid);margin-top:3px;">طلبك قيد المراجعة الأولية وسيتم التواصل معك عبر قنواتنا الرسمية.</div>
+                        </div>
+                    </div>
+
+                    <div class="timer-72-card">
+                        <div class="timer-72-head">
+                            <span><i class="fa-solid fa-clock-rotate-left"></i> مهلة المراجعة والتراجع عن الطلب (72 ساعة)</span>
+                            <span id="app-req-timer-status" class="chip-status live">ساري</span>
+                        </div>
+                        <div id="app-req-timer-display" class="timer-72-clock">72:00:00</div>
+                        <div class="timer-72-sub">يمكنك التراجع عن الطلب وإلغاؤه مباشرة خلال فترة الـ 72 ساعة قبل بدء التنفيذ الفعلي للمشروع.</div>
+                    </div>
+
+                    <div class="contact-support-card">
+                        <div class="contact-support-title"><i class="fa-solid fa-headset"></i> معلومات التواصل المباشر مع KHBSR</div>
+                        <div class="contact-channels-grid">
+                            <a href="mailto:khaled.basri745@gmail.com" class="contact-chip-link">
+                                <i class="fa-solid fa-envelope" style="color:var(--emerald-light);"></i>
+                                <span>khaled.basri745@gmail.com</span>
+                            </a>
+                            <a href="https://wa.me/qr/JW5SID6E6BGNL1" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-whatsapp" style="color:var(--emerald-light);"></i>
+                                <span>واتساب المباشر</span>
+                            </a>
+                            <a href="https://t.me/khaledbasri" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-telegram" style="color:var(--emerald-light);"></i>
+                                <span>تلغرام @khaledbasri</span>
+                            </a>
+                            <a href="https://www.facebook.com/share/1LhN9gfP46/" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-facebook" style="color:var(--emerald-light);"></i>
+                                <span>فيسبوك Khaled Basri</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="receipt-actions">
+                        <button type="button" id="app-req-withdraw-btn" class="btn-danger-outline" style="flex:1;" onclick="withdrawRequest('app')">
+                            <i class="fa-solid fa-rotate-left"></i> تراجع عن طلب المشروع
+                        </button>
+                        <button type="button" class="btn-glass" style="padding:10px 16px;font-size:0.84rem;" onclick="closeModal('modal-app-request')">
+                            إغلاق النافذة
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1629,13 +1870,15 @@
                 <button class="modal-close-btn" onclick="closeModal('modal-training')"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modal-scroll">
-                <form id="training-form" class="form-layout" onsubmit="handleTrainingSubmit(event)">
-                    <div class="f-group"><label>الاسم الكامل</label><input type="text" id="train-name" class="f-input" required placeholder="أدخل اسمك الكامل"></div>
-                    <div class="f-group"><label>البريد الإلكتروني</label><input type="email" id="train-email" class="f-input" required placeholder="name@example.com"></div>
-                    <div class="f-group"><label>رقم الهاتف</label><input type="tel" id="train-phone" class="f-input" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required placeholder="05XXXXXXXX"></div>
+                <form id="training-form" action="https://api.web3forms.com/submit" method="POST" class="form-layout" onsubmit="handleTrainingSubmit(event)">
+                    <input type="hidden" name="access_key" value="ed8a490e-486c-4f87-8ed7-1ab4bc8bae18">
+                    <input type="hidden" name="subject" value="طلب تسجيل في الدورات التكوينية - KHBSR">
+                    <div class="f-group"><label>الاسم الكامل</label><input type="text" id="train-name" name="name" class="f-input" required placeholder="أدخل اسمك الكامل"></div>
+                    <div class="f-group"><label>البريد الإلكتروني</label><input type="email" id="train-email" name="email" class="f-input" required placeholder="name@example.com"></div>
+                    <div class="f-group"><label>رقم الهاتف</label><input type="tel" id="train-phone" name="phone" class="f-input" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required placeholder="05XXXXXXXX"></div>
                     <div class="f-group">
                         <label>مستوى الخبرة</label>
-                        <select id="train-level" class="f-input" required>
+                        <select id="train-level" name="level" class="f-input" required>
                             <option value="" disabled selected>اختر مستواك</option>
                             <option value="مبتدئ">مبتدئ</option>
                             <option value="متوسط">متوسط</option>
@@ -1644,18 +1887,66 @@
                     </div>
                     <div class="f-group full">
                         <label>الباقة ومدة التكوين</label>
-                        <select id="train-package" class="f-input" required>
+                        <select id="train-package" name="package" class="f-input" required>
                             <option value="" disabled selected>اختر الباقة المناسبة</option>
                             <option value="مجانية (من أسبوع إلى شهر)">مجانية (من أسبوع إلى شهر)</option>
                             <option value="PRO (من شهرين إلى 6 أشهر)">PRO (من شهرين إلى 6 أشهر)</option>
                             <option value="PRO MAX (من 6 أشهر إلى 18 شهر)">PRO MAX (من 6 أشهر إلى 18 شهر)</option>
                         </select>
                     </div>
-                    <div class="f-group full"><label>ملاحظات إضافية</label><textarea id="train-notes" class="f-input" rows="3" placeholder="اكتب أي ملاحظات إضافية هنا..."></textarea></div>
+                    <div class="f-group full"><label>ملاحظات إضافية</label><textarea id="train-notes" name="message" class="f-input" rows="3" placeholder="اكتب أي ملاحظات إضافية هنا..."></textarea></div>
                     <div class="f-group full"><button type="submit" id="train-submit-btn" class="btn-emerald" style="width:100%;justify-content:center;"><i class="fa-solid fa-paper-plane"></i> إرسال طلب التسجيل</button></div>
                 </form>
-                <div id="training-success-msg" style="display:none;background:rgba(16,185,129,0.12);border:1px solid var(--stroke-emerald);color:#34d399;padding:20px;border-radius:14px;text-align:center;font-weight:700;">
-                    تم إرسال طلبك بنجاح! سنجيبك في بريد إلكتروني بعد الدراسة.
+
+                <!-- حالة ما بعد الإرسال: مؤقت 72 ساعة + تراجع + معلومات التواصل -->
+                <div id="training-success-msg" class="receipt-box" style="display:none;">
+                    <div class="receipt-top">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <div>تم إرسال طلب التسجيل في الدورة بنجاح!</div>
+                            <div style="font-size:0.83rem;font-weight:500;color:var(--text-mid);margin-top:3px;">سنجيبك عبر البريد الإلكتروني أو قنوات التواصل بعد دراسة الطلب.</div>
+                        </div>
+                    </div>
+
+                    <div class="timer-72-card">
+                        <div class="timer-72-head">
+                            <span><i class="fa-solid fa-clock-rotate-left"></i> مهلة المراجعة والتراجع عن الطلب (72 ساعة)</span>
+                            <span id="train-timer-status" class="chip-status live">ساري</span>
+                        </div>
+                        <div id="train-timer-display" class="timer-72-clock">72:00:00</div>
+                        <div class="timer-72-sub">يمكنك التراجع عن طلب التسجيل وإلغاؤه خلال فترة الـ 72 ساعة قبل تثبيت المقعد التكويني.</div>
+                    </div>
+
+                    <div class="contact-support-card">
+                        <div class="contact-support-title"><i class="fa-solid fa-headset"></i> معلومات التواصل المباشر مع KHBSR</div>
+                        <div class="contact-channels-grid">
+                            <a href="mailto:khaled.basri745@gmail.com" class="contact-chip-link">
+                                <i class="fa-solid fa-envelope" style="color:var(--emerald-light);"></i>
+                                <span>khaled.basri745@gmail.com</span>
+                            </a>
+                            <a href="https://wa.me/qr/JW5SID6E6BGNL1" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-whatsapp" style="color:var(--emerald-light);"></i>
+                                <span>واتساب المباشر</span>
+                            </a>
+                            <a href="https://t.me/khaledbasri" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-telegram" style="color:var(--emerald-light);"></i>
+                                <span>تلغرام @khaledbasri</span>
+                            </a>
+                            <a href="https://www.facebook.com/share/1LhN9gfP46/" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-facebook" style="color:var(--emerald-light);"></i>
+                                <span>فيسبوك Khaled Basri</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="receipt-actions">
+                        <button type="button" id="train-withdraw-btn" class="btn-danger-outline" style="flex:1;" onclick="withdrawRequest('training')">
+                            <i class="fa-solid fa-rotate-left"></i> تراجع عن طلب التسجيل
+                        </button>
+                        <button type="button" class="btn-glass" style="padding:10px 16px;font-size:0.84rem;" onclick="closeModal('modal-training')">
+                            إغلاق النافذة
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1951,6 +2242,171 @@
 
     <script>
         /* ======================================================================
+           ضبط الحد الأدنى للتقويم (Calendar) ليكون تاريخ اليوم
+           ====================================================================== */
+        (function initDeliveryCalendar() {
+            const dateInput = document.getElementById('app-req-duration');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.min = today;
+            }
+        })();
+
+        /* ======================================================================
+           إدارة مؤقت 72 ساعة والتراجع عن الطلبات (72h Timer & Request Withdrawal)
+           ====================================================================== */
+        const WINDOW_72H_MS = 72 * 60 * 60 * 1000;
+
+        const REQUEST_CONFIG = {
+            app: {
+                submittedKey: 'khbsr_app_request_submitted',
+                startKey: 'khbsr_app_request_start_ts',
+                metaKey: 'khbsr_app_request_meta',
+                formId: 'app-request-form',
+                successId: 'app-req-success-msg',
+                timerDisplayId: 'app-req-timer-display',
+                timerStatusId: 'app-req-timer-status',
+                withdrawBtnId: 'app-req-withdraw-btn',
+                labelAr: 'طلب تصميم وتطوير مشروع'
+            },
+            training: {
+                submittedKey: 'khbsr_training_submitted',
+                startKey: 'khbsr_training_start_ts',
+                metaKey: 'khbsr_training_meta',
+                formId: 'training-form',
+                successId: 'training-success-msg',
+                timerDisplayId: 'train-timer-display',
+                timerStatusId: 'train-timer-status',
+                withdrawBtnId: 'train-withdraw-btn',
+                labelAr: 'طلب التسجيل في الدورات التكوينية'
+            }
+        };
+
+        function formatRemainingTime(ms) {
+            const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function syncRequestViews() {
+            Object.entries(REQUEST_CONFIG).forEach(([type, cfg]) => {
+                const isSubmitted = localStorage.getItem(cfg.submittedKey) === 'true';
+                const formEl = document.getElementById(cfg.formId);
+                const successEl = document.getElementById(cfg.successId);
+                if (!formEl || !successEl) return;
+
+                if (isSubmitted) {
+                    let startTs = Number(localStorage.getItem(cfg.startKey));
+                    if (!startTs) {
+                        startTs = Date.now();
+                        localStorage.setItem(cfg.startKey, String(startTs));
+                    }
+                    formEl.style.display = 'none';
+                    successEl.style.display = 'flex';
+                    updateSingleTimer(type);
+                } else {
+                    formEl.style.display = 'grid';
+                    successEl.style.display = 'none';
+                }
+            });
+        }
+
+        function updateSingleTimer(type) {
+            const cfg = REQUEST_CONFIG[type];
+            if (!cfg) return;
+            if (localStorage.getItem(cfg.submittedKey) !== 'true') return;
+
+            const startTs = Number(localStorage.getItem(cfg.startKey) || Date.now());
+            const remaining = (startTs + WINDOW_72H_MS) - Date.now();
+            const displayEl = document.getElementById(cfg.timerDisplayId);
+            const statusEl = document.getElementById(cfg.timerStatusId);
+            const withdrawBtn = document.getElementById(cfg.withdrawBtnId);
+
+            if (displayEl) {
+                displayEl.innerText = formatRemainingTime(remaining);
+            }
+
+            if (remaining <= 0) {
+                if (statusEl) {
+                    statusEl.innerText = 'انتهت المهلة';
+                    statusEl.className = 'chip-status soon';
+                }
+                if (withdrawBtn) {
+                    withdrawBtn.disabled = true;
+                    withdrawBtn.innerHTML = '<i class="fa-solid fa-lock"></i> انتهت مهلة التراجع (72 ساعة)';
+                }
+            } else {
+                if (statusEl) {
+                    statusEl.innerText = 'ساري';
+                    statusEl.className = 'chip-status live';
+                }
+                if (withdrawBtn) {
+                    withdrawBtn.disabled = false;
+                    withdrawBtn.innerHTML = type === 'app'
+                        ? '<i class="fa-solid fa-rotate-left"></i> تراجع عن طلب المشروع'
+                        : '<i class="fa-solid fa-rotate-left"></i> تراجع عن طلب التسجيل';
+                }
+            }
+        }
+
+        setInterval(() => {
+            updateSingleTimer('app');
+            updateSingleTimer('training');
+        }, 1000);
+
+        async function withdrawRequest(type) {
+            const cfg = REQUEST_CONFIG[type];
+            if (!cfg) return;
+
+            const startTs = Number(localStorage.getItem(cfg.startKey) || Date.now());
+            const remaining = (startTs + WINDOW_72H_MS) - Date.now();
+            if (remaining <= 0) {
+                pushNotify('انتهت مهلة التراجع المحددة بـ 72 ساعة.', true);
+                updateSingleTimer(type);
+                return;
+            }
+
+            const btn = document.getElementById(cfg.withdrawBtnId);
+            if (btn) btn.disabled = true;
+
+            let meta = {};
+            try {
+                meta = JSON.parse(localStorage.getItem(cfg.metaKey) || '{}');
+            } catch (e) {}
+
+            // إرسال إشعار التراجع عن الطلب إلى Web3Forms
+            try {
+                await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        access_key: "ed8a490e-486c-4f87-8ed7-1ab4bc8bae18",
+                        subject: `تراجع عن طلب (${cfg.labelAr}) - KHBSR`,
+                        name: meta.name || "مستخدم المنصة",
+                        email: meta.email || "khaled.basri745@gmail.com",
+                        message: `قام المستخدم بالتراجع عن (${cfg.labelAr}) خلال مهلة 72 ساعة.\nالاسم: ${meta.name || 'غير محدد'}\nالبريد الإلكتروني: ${meta.email || 'غير محدد'}\nرقم الهاتف: ${meta.phone || 'غير محدد'}`
+                    })
+                });
+            } catch (err) {}
+
+            localStorage.removeItem(cfg.submittedKey);
+            localStorage.removeItem(cfg.startKey);
+            localStorage.removeItem(cfg.metaKey);
+
+            const formEl = document.getElementById(cfg.formId);
+            if (formEl) formEl.reset();
+
+            if (btn) btn.disabled = false;
+            syncRequestViews();
+            pushNotify('تم التراجع عن الطلب وإلغاؤه بنجاح.');
+        }
+
+        /* ======================================================================
            قاعدة بيانات دروس بكالوريا محاسبة (17 وحدة + المراجع)
            ====================================================================== */
         const ACCOUNTING_UNITS = [
@@ -2186,13 +2642,8 @@
             el.classList.add('active');
             if (id === 'modal-accounting') renderAccountingUnits();
             if (id === 'modal-auth') syncAuthState();
-            if (id === 'modal-training' && localStorage.getItem('khbsr_training_submitted') === 'true') {
-                document.getElementById('training-form').style.display = 'none';
-                document.getElementById('training-success-msg').style.display = 'block';
-            }
-            if (id === 'modal-app-request' && localStorage.getItem('khbsr_app_request_submitted') === 'true') {
-                document.getElementById('app-request-form').style.display = 'none';
-                document.getElementById('app-req-success-msg').style.display = 'block';
+            if (id === 'modal-training' || id === 'modal-app-request') {
+                syncRequestViews();
             }
         }
 
@@ -2338,23 +2789,38 @@
             e.preventDefault();
             const btn = document.getElementById('train-submit-btn');
             btn.disabled = true;
-            const data = {
-                name: document.getElementById('train-name').value.trim(),
-                email: document.getElementById('train-email').value.trim(),
-                phone: document.getElementById('train-phone').value.trim(),
-                level: document.getElementById('train-level').value,
-                package: document.getElementById('train-package').value,
-                notes: document.getElementById('train-notes').value.trim(),
-                createdAt: new Date().toISOString()
+            const name = document.getElementById('train-name').value.trim();
+            const email = document.getElementById('train-email').value.trim();
+            const phone = document.getElementById('train-phone').value.trim();
+            const level = document.getElementById('train-level').value;
+            const pkg = document.getElementById('train-package').value;
+            const notes = document.getElementById('train-notes').value.trim();
+
+            const payload = {
+                access_key: "ed8a490e-486c-4f87-8ed7-1ab4bc8bae18",
+                subject: "طلب تسجيل جديد في الدورات التكوينية - KHBSR",
+                name: name,
+                email: email,
+                message: `نوع الطلب: التسجيل في الدورات التكوينية\nالاسم الكامل: ${name}\nالبريد الإلكتروني: ${email}\nرقم الهاتف: ${phone}\nمستوى الخبرة: ${level}\nالباقة ومدة التكوين: ${pkg}\nملاحظات إضافية: ${notes || 'لا توجد'}`
             };
+
             try {
-                if (window.firebaseDb && window.firebaseFns) {
-                    await window.firebaseFns.setDoc(window.firebaseFns.doc(window.firebaseDb, "training_requests", `${data.email}_${Date.now()}`), data);
-                }
+                const res = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (!result.success) throw new Error(result.message || "Web3Forms Error");
+
                 localStorage.setItem('khbsr_training_submitted', 'true');
-                document.getElementById('training-form').style.display = 'none';
-                document.getElementById('training-success-msg').style.display = 'block';
-                pushNotify('تم إرسال طلب التسجيل بنجاح!');
+                localStorage.setItem('khbsr_training_start_ts', String(Date.now()));
+                localStorage.setItem('khbsr_training_meta', JSON.stringify({ name, email, phone }));
+                syncRequestViews();
+                pushNotify('تم إرسال طلب التسجيل بنجاح! بدأ مؤقت 72 ساعة.');
             } catch (err) {
                 pushNotify('حدث خطأ أثناء الإرسال.', true);
             } finally {
@@ -2366,26 +2832,42 @@
             e.preventDefault();
             const btn = document.getElementById('app-req-submit-btn');
             btn.disabled = true;
-            const data = {
-                name: document.getElementById('app-req-name').value.trim(),
-                email: document.getElementById('app-req-email').value.trim(),
-                phone: document.getElementById('app-req-phone').value.trim(),
-                idea: document.getElementById('app-req-idea').value,
-                users: document.getElementById('app-req-users').value,
-                dashboard: document.getElementById('app-req-dashboard').value,
-                firebase: document.getElementById('app-req-firebase').value,
-                linksite: document.getElementById('app-req-linksite').value,
-                duration: document.getElementById('app-req-duration').value.trim(),
-                createdAt: new Date().toISOString()
+            const name = document.getElementById('app-req-name').value.trim();
+            const email = document.getElementById('app-req-email').value.trim();
+            const phone = document.getElementById('app-req-phone').value.trim();
+            const idea = document.getElementById('app-req-idea').value;
+            const users = document.getElementById('app-req-users').value;
+            const dashboard = document.getElementById('app-req-dashboard').value;
+            const firebase = document.getElementById('app-req-firebase').value;
+            const linksite = document.getElementById('app-req-linksite').value;
+            const deliveryDate = document.getElementById('app-req-duration').value;
+            const description = document.getElementById('app-req-description').value.trim();
+
+            const payload = {
+                access_key: "ed8a490e-486c-4f87-8ed7-1ab4bc8bae18",
+                subject: "طلب تصميم وتطوير مشروع جديد - KHBSR",
+                name: name,
+                email: email,
+                message: `نوع الطلب: طلب تصميم وتطوير مشروع\nالاسم الكامل: ${name}\nالبريد الإلكتروني: ${email}\nرقم الهاتف: ${phone}\nفكرة المشروع: ${idea}\nالمستخدمون: ${users}\nلوحة تحكم خاصة بالتطبيق: ${dashboard}\nقاعدة بيانات Firebase: ${firebase}\nربطه بموقع إلكتروني: ${linksite}\nتاريخ التسليم المطلوب: ${deliveryDate}\nوصف التطبيق / المشروع:\n${description}`
             };
+
             try {
-                if (window.firebaseDb && window.firebaseFns) {
-                    await window.firebaseFns.setDoc(window.firebaseFns.doc(window.firebaseDb, "app_requests", `${data.email}_${Date.now()}`), data);
-                }
+                const res = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (!result.success) throw new Error(result.message || "Web3Forms Error");
+
                 localStorage.setItem('khbsr_app_request_submitted', 'true');
-                document.getElementById('app-request-form').style.display = 'none';
-                document.getElementById('app-req-success-msg').style.display = 'block';
-                pushNotify('تم إرسال طلب المشروع بنجاح!');
+                localStorage.setItem('khbsr_app_request_start_ts', String(Date.now()));
+                localStorage.setItem('khbsr_app_request_meta', JSON.stringify({ name, email, phone }));
+                syncRequestViews();
+                pushNotify('تم إرسال طلب المشروع بنجاح! بدأ مؤقت 72 ساعة.');
             } catch (err) {
                 pushNotify('حدث خطأ أثناء الإرسال.', true);
             } finally {
