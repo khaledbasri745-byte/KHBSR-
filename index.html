@@ -806,6 +806,180 @@
         .f-input option { background: #0d1117; }
 
         /* ==========================================================================
+           [05-B] تنسيق واجهة الحساب المرتب والمتناسق (Account Profile UI)
+           ========================================================================== */
+        .account-panel {
+            background: linear-gradient(155deg, #121a26 0%, #0a0e15 100%);
+            border: 1px solid var(--stroke-bright);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .account-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--stroke-dim);
+        }
+
+        .account-profile-main {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .account-avatar-badge {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(245, 158, 11, 0.14));
+            border: 1px solid var(--stroke-emerald);
+            color: var(--emerald-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .account-identity {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 5px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .account-user-name {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.25;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .account-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--emerald-light);
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-logout-clean {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.28);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .btn-logout-clean:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fecaca;
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        .account-info-card {
+            background: rgba(5, 8, 13, 0.78);
+            border: 1px solid var(--stroke-dim);
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .account-info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.84rem;
+            color: var(--text-mid);
+            min-width: 0;
+        }
+
+        .account-info-row > i {
+            color: var(--gold-light);
+            width: 16px;
+            text-align: center;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .account-info-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .account-info-label {
+            font-size: 0.72rem;
+            color: var(--text-lo);
+            font-weight: 700;
+        }
+
+        .account-email-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.79rem;
+            color: #f1f5f9;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .account-member-value {
+            font-size: 0.84rem;
+            color: #e5e7eb;
+            font-weight: 600;
+        }
+
+        .account-welcome-text {
+            font-size: 0.84rem;
+            color: var(--text-mid);
+            line-height: 1.7;
+        }
+
+        .account-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* ==========================================================================
            [06] تنسيقات قسم بكالوريا محاسبة الموسّع (Search, Filters, PDF & Video)
            ========================================================================== */
         .acc-toolbar {
@@ -1131,6 +1305,7 @@
             .form-layout { grid-template-columns: 1fr; }
             .hero-heading { font-size: 1.78rem; }
             .attachment-btns { grid-template-columns: 1fr; }
+            .account-actions-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1214,7 +1389,7 @@
                 </div>
                 <div class="telemetry-row">
                     <span class="telemetry-label"><i class="fa-solid fa-server"></i> البنية السحابية</span>
-                    <span class="telemetry-val">FIREBASE v1.0</span>
+                    <span class="telemetry-val">FIREBASE v1.0.0</span>
                 </div>
                 <div class="telemetry-row">
                     <span class="telemetry-label"><i class="fa-solid fa-layer-group"></i> المشاريع قيد الإنجاز</span>
@@ -1226,7 +1401,7 @@
                 </div>
                 <div class="telemetry-row">
                     <span class="telemetry-label"><i class="fa-solid fa-code-branch"></i> إصدار المنصة</span>
-                    <span class="telemetry-val">v1.026 PRO</span>
+                    <span class="telemetry-val">v1.26 PRO</span>
                 </div>
             </div>
         </section>
@@ -1607,7 +1782,7 @@
         </div>
     </div>
 
-    <!-- 6. نافذة الحساب والمصادقة -->
+    <!-- 6. نافذة الحساب والمصادقة (المعدّلة فقط) -->
     <div id="modal-auth" class="modal-veil" onclick="if(event.target===this) closeModal('modal-auth')">
         <div class="command-modal narrow">
             <div class="modal-bar">
@@ -1635,15 +1810,52 @@
                 </div>
 
                 <div id="dashboard-box" style="display:none;">
-                    <div class="inner-box" style="margin-bottom:14px;">
-                        <div style="display:flex;align-items:center;justify-content:space-between;">
-                            <div>
-                                <h4 id="display-user-name">اسم المستخدم</h4>
-                                <span id="display-user-email" style="font-size:0.82rem;color:var(--emerald-light);font-family:'JetBrains Mono',monospace;">email@domain.com</span>
+                    <div class="account-panel">
+                        <div class="account-top-bar">
+                            <div class="account-profile-main">
+                                <div class="account-avatar-badge">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </div>
+                                <div class="account-identity">
+                                    <h4 id="display-user-name" class="account-user-name">اسم المستخدم</h4>
+                                    <span class="account-status-pill"><i class="fa-solid fa-circle-check"></i> حساب مفعل</span>
+                                </div>
                             </div>
-                            <button class="btn-glass" onclick="handleLogout()"><i class="fa-solid fa-power-off"></i> خروج</button>
+                            <button class="btn-logout-clean" onclick="handleLogout()">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>خروج</span>
+                            </button>
                         </div>
-                        <p>أهلاً بك في لوحة التحكم الخاصة بك ضمن منصة KHBSR.</p>
+
+                        <div class="account-info-card">
+                            <div class="account-info-row">
+                                <i class="fa-solid fa-envelope"></i>
+                                <div class="account-info-content">
+                                    <span class="account-info-label">البريد الإلكتروني</span>
+                                    <span id="display-user-email" class="account-email-value">email@domain.com</span>
+                                </div>
+                            </div>
+                            <div class="account-info-row">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <div class="account-info-content">
+                                    <span class="account-info-label">نوع العضوية</span>
+                                    <span class="account-member-value">عضوية منصة KHBSR الرقمية</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="account-welcome-text">
+                            أهلاً بك في لوحة التحكم الخاصة بك ضمن منصة <strong>KHBSR</strong>. يمكنك الوصول بسرعة إلى خدماتك أو تقديم طلب جديد.
+                        </p>
+
+                        <div class="account-actions-grid">
+                            <button class="btn-emerald-outline" onclick="closeModal('modal-auth'); openModal('modal-app-request');">
+                                <i class="fa-solid fa-code"></i> طلب مشروع
+                            </button>
+                            <button class="btn-glass" style="padding:9px 14px;font-size:0.82rem;justify-content:center;" onclick="closeModal('modal-auth'); openModal('modal-accounting');">
+                                <i class="fa-solid fa-calculator"></i> بكالوريا محاسبة
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2019,7 +2231,7 @@
         }
 
         /* ======================================================================
-           المصادقة والنماذج السحابية (Firebase Auth & Firestore)
+           المصادقة وإدارة الحساب (Firebase Auth & Firestore)
            ====================================================================== */
         function switchAuthTab(tab) {
             const isLogin = tab === 'login';
@@ -2035,7 +2247,7 @@
             const e = localStorage.getItem('khbsr_user_email');
             if (u || n) {
                 const name = (u && u.displayName) || n || (u && u.email.split('@')[0]);
-                const email = (u && u.email) || e;
+                const email = (u && u.email) || e || 'غير محدد';
                 document.getElementById('auth-forms-box').style.display = 'none';
                 document.getElementById('dashboard-box').style.display = 'block';
                 document.getElementById('display-user-name').innerText = name;
