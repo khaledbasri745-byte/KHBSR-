@@ -834,6 +834,11 @@
             box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
         }
 
+        .f-input:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
         .f-input option { background: #0d1117; }
 
         /* تنسيق حقل التاريخ (Calendar Date Picker) */
@@ -856,6 +861,115 @@
             cursor: pointer;
             opacity: 0.85;
             filter: invert(66%) sepia(61%) saturate(464%) hue-rotate(110deg) brightness(94%) contrast(92%);
+        }
+
+        /* تنسيقات خاصة بقسم طلب البحوث الجامعية */
+        .res-section-box {
+            background: rgba(17, 23, 34, 0.72);
+            border: 1px solid var(--stroke-dim);
+            border-radius: 14px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .res-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .res-section-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--emerald-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .member-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .member-row .f-input {
+            flex: 1;
+        }
+
+        .btn-remove-member {
+            background: rgba(239, 68, 68, 0.12);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .btn-remove-member:hover {
+            background: rgba(239, 68, 68, 0.25);
+            color: #fecaca;
+            border-color: rgba(239, 68, 68, 0.6);
+        }
+
+        .format-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .format-radio-card {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 13px;
+            border-radius: 11px;
+            background: #06090e;
+            border: 1px solid var(--stroke-bright);
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        .format-radio-card:hover {
+            border-color: var(--stroke-emerald);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .format-radio-card input[type="radio"] {
+            accent-color: var(--emerald);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .format-radio-card.selected {
+            border-color: var(--emerald);
+            background: rgba(16, 185, 129, 0.12);
+            color: #ffffff;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.14);
+        }
+
+        .format-radio-card.full-span {
+            grid-column: 1 / -1;
         }
 
         /* ==========================================================================
@@ -1485,6 +1599,7 @@
             .dock-menu { display: none; }
             .mobile-menu-btn { display: inline-flex; }
             .form-layout { grid-template-columns: 1fr; }
+            .format-options-grid { grid-template-columns: 1fr; }
             .hero-heading { font-size: 1.78rem; }
             .attachment-btns { grid-template-columns: 1fr; }
             .account-actions-grid { grid-template-columns: 1fr; }
@@ -1536,6 +1651,7 @@
         </div>
         <button class="btn-glass" style="justify-content:flex-start;" onclick="toggleMobileSheet(false);closeAllModals();"><i class="fa-solid fa-house"></i> الرئيسية</button>
         <button class="btn-glass" style="justify-content:flex-start;" onclick="toggleMobileSheet(false);openModal('modal-app-request');"><i class="fa-solid fa-code"></i> طلب مشروع برمجي</button>
+        <button class="btn-glass" style="justify-content:flex-start;" onclick="toggleMobileSheet(false);openModal('modal-research');"><i class="fa-solid fa-book-open-reader"></i> طلب بحث جامعي</button>
         <button class="btn-glass" style="justify-content:flex-start;" onclick="toggleMobileSheet(false);openModal('modal-training');"><i class="fa-solid fa-laptop-code"></i> الدورات التكوينية</button>
         <button class="btn-glass" style="justify-content:flex-start;" onclick="toggleMobileSheet(false);openModal('modal-projects');"><i class="fa-solid fa-rocket"></i> معرض المشاريع</button>
         <button class="btn-glass" style="justify-content:flex-start;" onclick="toggleMobileSheet(false);openModal('modal-accounting');"><i class="fa-solid fa-calculator"></i> بكالوريا محاسبة (17 وحدة)</button>
@@ -1615,7 +1731,7 @@
             <span>اختر القسم المطلوب لفتح الواجهة التفاعلية الخاصة به</span>
         </div>
 
-        <!-- شبكة Bento غير المتماثلة (8 خدمات - بدون حزمة سكيتشوير) -->
+        <!-- شبكة Bento غير المتماثلة (8 خدمات) -->
         <section class="bento-grid" id="bento-grid">
 
             <!-- 1. طلب مشروع -->
@@ -1670,17 +1786,17 @@
                 <span class="tile-link">تصفح الوحدات <i class="fa-solid fa-arrow-left"></i></span>
             </div>
 
-            <!-- 5. البحوث الجامعية -->
-            <div class="bento-tile span-6" onclick="openQuickInfo('البحوث الجامعية', 'نعمل حالياً على تجهيز خدمة إعداد وتنسيق البحوث والتقارير الأكاديمية والمقالات العلمية وفق الضوابط المنهجية المعتمدة.')">
+            <!-- 5. طلب البحوث الجامعية (مُفعّل بالكامل) -->
+            <div class="bento-tile span-6" onclick="openModal('modal-research')">
                 <div>
                     <div class="tile-top">
-                        <div class="tile-emblem gold"><i class="fa-solid fa-book-open-reader"></i></div>
-                        <span class="chip-status soon">قيد التطوير</span>
+                        <div class="tile-emblem"><i class="fa-solid fa-book-open-reader"></i></div>
+                        <span class="chip-status live">متاح للطلب</span>
                     </div>
-                    <h3>البحوث الجامعية</h3>
-                    <p>إعداد وتنسيق الأبحاث والتقارير الأكاديمية باحترافية ووفق المعايير العلمية.</p>
+                    <h3>طلب البحوث الجامعية</h3>
+                    <p>إعداد وتنسيق البحوث الأكاديمية والعروض التقديمية لجميع الجامعات الجزائرية وفق المعايير المنهجية المعتمدة.</p>
                 </div>
-                <span class="tile-link gold">تفاصيل الحالة <i class="fa-solid fa-arrow-left"></i></span>
+                <span class="tile-link">فتح نموذج طلب البحث <i class="fa-solid fa-arrow-left"></i></span>
             </div>
 
             <!-- 6. الهويات البصرية -->
@@ -1944,6 +2060,190 @@
                             <i class="fa-solid fa-rotate-left"></i> تراجع عن طلب التسجيل
                         </button>
                         <button type="button" class="btn-glass" style="padding:10px 16px;font-size:0.84rem;" onclick="closeModal('modal-training')">
+                            إغلاق النافذة
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2-B. نافذة طلب البحوث الجامعية (المعدلة حسب المواصفات الدقيقة) -->
+    <div id="modal-research" class="modal-veil" onclick="if(event.target===this) closeModal('modal-research')">
+        <div class="command-modal medium">
+            <div class="modal-bar">
+                <div class="modal-bar-title"><i class="fa-solid fa-book-open-reader"></i><h3>طلب إعداد وتنسيق بحث جامعي</h3></div>
+                <button class="modal-close-btn" onclick="closeModal('modal-research')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-scroll">
+                <form id="research-form" action="https://api.web3forms.com/submit" method="POST" class="form-layout" onsubmit="handleResearchSubmit(event)">
+                    <input type="hidden" name="access_key" value="ed8a490e-486c-4f87-8ed7-1ab4bc8bae18">
+                    <input type="hidden" name="subject" value="طلب بحث جامعي جديد - KHBSR">
+
+                    <!-- 1. المعلومات الأساسية للطالب والأستاذ -->
+                    <div class="f-group">
+                        <label for="res-student-name">الاسم واللقب (الطالب مقدم الطلب)</label>
+                        <input type="text" id="res-student-name" name="student_name" class="f-input" required placeholder="أدخل الاسم واللقب الكامل">
+                    </div>
+                    <div class="f-group">
+                        <label for="res-supervisor-name">اسم الأستاذ المشرف</label>
+                        <input type="text" id="res-supervisor-name" name="supervisor_name" class="f-input" required placeholder="د. / أ. الاسم الكامل للأستاذ">
+                    </div>
+
+                    <div class="f-group">
+                        <label for="res-email">البريد الإلكتروني للتواصل</label>
+                        <input type="email" id="res-email" name="email" class="f-input" required placeholder="student@univ.dz">
+                    </div>
+                    <div class="f-group">
+                        <label for="res-phone">رقم الهاتف (واتساب / اتصال)</label>
+                        <input type="tel" id="res-phone" name="phone" class="f-input" pattern="[0-9]*" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required placeholder="06XXXXXXXX">
+                    </div>
+
+                    <!-- 2. الاختيار الهرمي المترابط: الجامعة ← الكلية ← التخصص -->
+                    <div class="res-section-box full">
+                        <div class="res-section-title">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>المؤسسة الجامعية والانتماء الأكاديمي</span>
+                        </div>
+                        <div class="form-layout">
+                            <div class="f-group full">
+                                <label for="res-university">الجامعة / المركز الجامعي</label>
+                                <select id="res-university" name="university" class="f-input" required onchange="handleUniversityChange()">
+                                    <option value="" disabled selected>اختر الجامعة الجزائرية...</option>
+                                </select>
+                            </div>
+                            <div class="f-group">
+                                <label for="res-faculty">الكلية / المعهد</label>
+                                <select id="res-faculty" name="faculty" class="f-input" required disabled onchange="handleFacultyChange()">
+                                    <option value="" disabled selected>اختر الجامعة أولاً...</option>
+                                </select>
+                            </div>
+                            <div class="f-group">
+                                <label for="res-specialty">التخصص / الشعبة</label>
+                                <select id="res-specialty" name="specialty" class="f-input" required disabled>
+                                    <option value="" disabled selected>اختر الكلية أولاً...</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. إدارة أعضاء الفوج (ديناميكي) -->
+                    <div class="res-section-box full">
+                        <div class="res-section-head">
+                            <div class="res-section-title">
+                                <i class="fa-solid fa-users"></i>
+                                <span>أعضاء الفوج المشاركون في البحث</span>
+                            </div>
+                            <button type="button" class="btn-emerald-outline" onclick="addGroupMemberField()">
+                                <i class="fa-solid fa-plus"></i> إضافة عضو +
+                            </button>
+                        </div>
+                        <div id="res-members-list" style="display:flex;flex-direction:column;gap:9px;">
+                            <div class="member-row">
+                                <input type="text" name="group_member[]" class="f-input" placeholder="الاسم واللقب للعضو 1 (اختياري إذا كان البحث فردياً)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. موضوع البحث وصيغة العرض/التسليم المطلوبة -->
+                    <div class="f-group full">
+                        <label for="res-topic">عنوان البحث / الموضوع المطلوب</label>
+                        <input type="text" id="res-topic" name="research_topic" class="f-input" required placeholder="اكتب عنوان البحث أو الإشكالية بدقة...">
+                    </div>
+
+                    <div class="f-group full">
+                        <label>صيغة العرض / التسليم المطلوبة</label>
+                        <div class="format-options-grid" id="res-format-group">
+                            <label class="format-radio-card selected" onclick="selectResearchFormat(this)">
+                                <input type="radio" name="delivery_format" value="ملف PDF فقط" checked required>
+                                <span><i class="fa-solid fa-file-pdf" style="color:#f87171;margin-left:5px;"></i> ملف PDF فقط</span>
+                            </label>
+                            <label class="format-radio-card" onclick="selectResearchFormat(this)">
+                                <input type="radio" name="delivery_format" value="ملف Word فقط">
+                                <span><i class="fa-solid fa-file-word" style="color:#60a5fa;margin-left:5px;"></i> ملف Word فقط</span>
+                            </label>
+                            <label class="format-radio-card" onclick="selectResearchFormat(this)">
+                                <input type="radio" name="delivery_format" value="ملف PDF + Word معاً">
+                                <span><i class="fa-solid fa-copy" style="color:var(--emerald-light);margin-left:5px;"></i> ملف PDF + Word معاً</span>
+                            </label>
+                            <label class="format-radio-card" onclick="selectResearchFormat(this)">
+                                <input type="radio" name="delivery_format" value="عرض تقديمي PowerPoint + Word معاً">
+                                <span><i class="fa-solid fa-file-powerpoint" style="color:var(--gold-light);margin-left:5px;"></i> عرض تقديمي PowerPoint + Word معاً</span>
+                            </label>
+                            <label class="format-radio-card full-span" onclick="selectResearchFormat(this)">
+                                <input type="radio" name="delivery_format" value="الباقة الكاملة (PowerPoint + Word + PDF معاً)">
+                                <span><i class="fa-solid fa-crown" style="color:var(--gold-light);margin-left:5px;"></i> الباقة الكاملة (PowerPoint + Word + PDF معاً)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 5. التاريخ المحدد للتسليم -->
+                    <div class="f-group full">
+                        <label for="res-delivery-date">التاريخ المحدد لتسليم البحث</label>
+                        <div class="date-field-wrap" onclick="const d=document.getElementById('res-delivery-date'); if(d.showPicker) d.showPicker(); else d.focus();">
+                            <input type="date" id="res-delivery-date" name="delivery_date" class="f-input" required>
+                        </div>
+                    </div>
+
+                    <div class="f-group full">
+                        <label for="res-notes">تفاصيل إضافية أو خطة مقترحة (اختياري)</label>
+                        <textarea id="res-notes" name="notes" class="f-input" rows="3" placeholder="أضف أي توجيهات من الأستاذ المشرف، عدد الصفحات المطلوب، أو محاور محددة..."></textarea>
+                    </div>
+
+                    <!-- 6. زر الإرسال -->
+                    <div class="f-group full">
+                        <button type="submit" id="res-submit-btn" class="btn-emerald" style="width:100%;justify-content:center;">
+                            <i class="fa-solid fa-paper-plane"></i> إرسال طلب البحث الجامعي
+                        </button>
+                    </div>
+                </form>
+
+                <!-- حالة ما بعد الإرسال: مؤقت 72 ساعة + تراجع + معلومات التواصل -->
+                <div id="research-success-msg" class="receipt-box" style="display:none;">
+                    <div class="receipt-top">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <div>تم إرسال طلب البحث الجامعي بنجاح!</div>
+                            <div style="font-size:0.83rem;font-weight:500;color:var(--text-mid);margin-top:3px;">تم استلام جميع بيانات الطالب والجامعة وأعضاء الفوج وسيتم التواصل معك قريباً.</div>
+                        </div>
+                    </div>
+
+                    <div class="timer-72-card">
+                        <div class="timer-72-head">
+                            <span><i class="fa-solid fa-clock-rotate-left"></i> مهلة المراجعة والتراجع عن الطلب (72 ساعة)</span>
+                            <span id="res-timer-status" class="chip-status live">ساري</span>
+                        </div>
+                        <div id="res-timer-display" class="timer-72-clock">72:00:00</div>
+                        <div class="timer-72-sub">يمكنك التراجع عن طلب البحث وإلغاؤه خلال فترة الـ 72 ساعة قبل بدء التحرير والتنسيق.</div>
+                    </div>
+
+                    <div class="contact-support-card">
+                        <div class="contact-support-title"><i class="fa-solid fa-headset"></i> معلومات التواصل المباشر مع KHBSR</div>
+                        <div class="contact-channels-grid">
+                            <a href="mailto:khaled.basri745@gmail.com" class="contact-chip-link">
+                                <i class="fa-solid fa-envelope" style="color:var(--emerald-light);"></i>
+                                <span>khaled.basri745@gmail.com</span>
+                            </a>
+                            <a href="https://wa.me/qr/JW5SID6E6BGNL1" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-whatsapp" style="color:var(--emerald-light);"></i>
+                                <span>واتساب المباشر</span>
+                            </a>
+                            <a href="https://t.me/khaledbasri" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-telegram" style="color:var(--emerald-light);"></i>
+                                <span>تلغرام @khaledbasri</span>
+                            </a>
+                            <a href="https://www.facebook.com/share/1LhN9gfP46/" target="_blank" rel="noopener noreferrer" class="contact-chip-link">
+                                <i class="fa-brands fa-facebook" style="color:var(--emerald-light);"></i>
+                                <span>فيسبوك Khaled Basri</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="receipt-actions">
+                        <button type="button" id="res-withdraw-btn" class="btn-danger-outline" style="flex:1;" onclick="withdrawRequest('research')">
+                            <i class="fa-solid fa-rotate-left"></i> تراجع عن طلب البحث
+                        </button>
+                        <button type="button" class="btn-glass" style="padding:10px 16px;font-size:0.84rem;" onclick="closeModal('modal-research')">
                             إغلاق النافذة
                         </button>
                     </div>
@@ -2245,12 +2545,281 @@
            ضبط الحد الأدنى للتقويم (Calendar) ليكون تاريخ اليوم
            ====================================================================== */
         (function initDeliveryCalendar() {
+            const today = new Date().toISOString().split('T')[0];
             const dateInput = document.getElementById('app-req-duration');
             if (dateInput) {
-                const today = new Date().toISOString().split('T')[0];
                 dateInput.min = today;
             }
+            const resDateInput = document.getElementById('res-delivery-date');
+            if (resDateInput) {
+                resDateInput.min = today;
+            }
         })();
+
+        /* ======================================================================
+           قاعدة بيانات الجامعات الجزائرية والكليات والتخصصات (الاختيار الهرمي المترابط)
+           ====================================================================== */
+        const FACULTIES_TEMPLATES = {
+            eco: {
+                name: "كلية العلوم الاقتصادية والتجارية وعلوم التسيير",
+                specialties: [
+                    "علوم مالية ومحاسبة",
+                    "علوم اقتصادية",
+                    "علوم التسيير",
+                    "علوم تجارية",
+                    "محاسبة وجباية",
+                    "مالية وبنوك",
+                    "إدارة الأعمال",
+                    "تسويق",
+                    "اقتصاد نقدي وبنكي",
+                    "اقتصاد كمي"
+                ]
+            },
+            law: {
+                name: "كلية الحقوق والعلوم السياسية",
+                specialties: [
+                    "قانون خاص",
+                    "قانون عام",
+                    "علوم سياسية",
+                    "قانون الأعمال",
+                    "قانون إداري",
+                    "علاقات دولية"
+                ]
+            },
+            tech: {
+                name: "كلية العلوم والتكنولوجيا",
+                specialties: [
+                    "إعلام آلي (Informatique)",
+                    "هندسة كهربائية",
+                    "هندسة مدنية",
+                    "هندسة ميكانيكية",
+                    "إلكترونيك",
+                    "اتصالات سلكية ولاسلكية",
+                    "هندسة الطرائق",
+                    "آلية وتحكم (Automatique)"
+                ]
+            },
+            science: {
+                name: "كلية العلوم الدقيقة وعلوم الطبيعة والحياة",
+                specialties: [
+                    "رياضيات",
+                    "فيزياء",
+                    "كيمياء",
+                    "علوم بيولوجية",
+                    "علوم فلاحية",
+                    "بيوتكنولوجيا",
+                    "إيكولوجيا ومحيط"
+                ]
+            },
+            letters: {
+                name: "كلية الآداب واللغات",
+                specialties: [
+                    "لغة وأدب عربي",
+                    "لغة فرنسية",
+                    "لغة إنجليزية",
+                    "ترجمة",
+                    "لغة إسبانية",
+                    "نقد ومناهج"
+                ]
+            },
+            humanities: {
+                name: "كلية العلوم الإنسانية والاجتماعية",
+                specialties: [
+                    "علم النفس",
+                    "علم الاجتماع",
+                    "علوم الإعلام والاتصال",
+                    "تاريخ",
+                    "فلسفة",
+                    "علم المكتبات والتوثيق"
+                ]
+            },
+            med: {
+                name: "كلية الطب والصيدلة",
+                specialties: [
+                    "طب عام",
+                    "صيدلة",
+                    "طب الأسنان"
+                ]
+            },
+            islam: {
+                name: "كلية العلوم الإسلامية",
+                specialties: [
+                    "شريعة وقانون",
+                    "أصول الدين",
+                    "فقه وأصوله",
+                    "تاريخ وحضارة إسلامية"
+                ]
+            },
+            sport: {
+                name: "معهد علوم وتقنيات النشاطات البدنية والرياضية",
+                specialties: [
+                    "تدريب رياضي تنافسي",
+                    "تربية بدنية ورياضية",
+                    "إدارة وتسيير رياضي"
+                ]
+            }
+        };
+
+        const ALGERIAN_UNIVERSITIES = [
+            { id: "naama", name: "المركز الجامعي صالحي أحمد - النعامة", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "alger1", name: "جامعة الجزائر 1 - بن يوسف بن خدة", keys: ["law", "med", "science", "islam"] },
+            { id: "alger2", name: "جامعة الجزائر 2 - أبو القاسم سعد الله", keys: ["letters", "humanities"] },
+            { id: "alger3", name: "جامعة الجزائر 3 - إبراهيم سلطان شيبوط", keys: ["eco", "law", "humanities", "sport"] },
+            { id: "usthb", name: "جامعة العلوم والتكنولوجيا هواري بومدين (USTHB)", keys: ["tech", "science"] },
+            { id: "oran1", name: "جامعة وهران 1 - أحمد بن بلة", keys: ["science", "letters", "humanities", "med", "islam"] },
+            { id: "oran2", name: "جامعة وهران 2 - محمد بن أحمد", keys: ["eco", "law", "letters", "tech"] },
+            { id: "usto", name: "جامعة العلوم والتكنولوجيا محمد بوضياف - وهران", keys: ["tech", "science", "sport"] },
+            { id: "constantine1", name: "جامعة الإخوة منتوري - قسنطينة 1", keys: ["law", "tech", "science", "letters"] },
+            { id: "constantine2", name: "جامعة عبد الحميد مهري - قسنطينة 2", keys: ["eco", "humanities", "tech"] },
+            { id: "constantine3", name: "جامعة صالح بوبنيدر - قسنطينة 3", keys: ["med", "humanities", "tech"] },
+            { id: "emir", name: "جامعة الأمير عبد القادر للعلوم الإسلامية - قسنطينة", keys: ["islam", "law", "letters"] },
+            { id: "tlemcen", name: "جامعة أبو بكر بلقايد - تلمسان", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med"] },
+            { id: "bechar", name: "جامعة طاهري محمد - بشار", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med"] },
+            { id: "sidibelabbes", name: "جامعة الجيلالي اليابس - سيدي بلعباس", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med"] },
+            { id: "blida1", name: "جامعة سعد دحلب - البليدة 1", keys: ["tech", "science", "med"] },
+            { id: "blida2", name: "جامعة علي لونيسي - البليدة 2", keys: ["eco", "law", "letters", "humanities"] },
+            { id: "setif1", name: "جامعة فرحات عباس - سطيف 1", keys: ["eco", "tech", "science", "med"] },
+            { id: "setif2", name: "جامعة محمد لمين دباغين - سطيف 2", keys: ["law", "letters", "humanities"] },
+            { id: "annaba", name: "جامعة باجي مختار - عنابة", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med"] },
+            { id: "batna1", name: "جامعة الحاج لخضر - باتنة 1", keys: ["eco", "law", "letters", "humanities", "islam"] },
+            { id: "batna2", name: "جامعة مصطفى بن بولعيد - باتنة 2", keys: ["tech", "science", "med", "sport"] },
+            { id: "bejaia", name: "جامعة عبد الرحمان ميرة - بجاية", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med"] },
+            { id: "tiziouzou", name: "جامعة مولود معمري - تيزي وزو", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med"] },
+            { id: "ouargla", name: "جامعة قاصدي مرباح - ورقلة", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med"] },
+            { id: "biskra", name: "جامعة محمد خيضر - بسكرة", keys: ["eco", "law", "tech", "science", "letters", "humanities", "sport"] },
+            { id: "msila", name: "جامعة محمد بوضياف - المسيلة", keys: ["eco", "law", "tech", "science", "letters", "humanities", "sport"] },
+            { id: "djelfa", name: "جامعة زيان عاشور - الجلفة", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "laghouat", name: "جامعة عمار ثليجي - الأغواط", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med"] },
+            { id: "tiaret", name: "جامعة ابن خلدون - تيارت", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "saida", name: "جامعة الدكتور مولاي الطاهر - سعيدة", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "mascara", name: "جامعة مصطفى اسطمبولي - معسكر", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "mostaganem", name: "جامعة عبد الحميد بن باديس - مستغانم", keys: ["eco", "law", "tech", "science", "letters", "humanities", "med", "sport"] },
+            { id: "chlef", name: "جامعة حسيبة بن بوعلي - الشلف", keys: ["eco", "law", "tech", "science", "letters", "humanities", "sport"] },
+            { id: "medea", name: "جامعة يحيى فارس - المدية", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "bouira", name: "جامعة آكلي محند أولحاج - البويرة", keys: ["eco", "law", "tech", "science", "letters", "humanities", "sport"] },
+            { id: "boumerdes", name: "جامعة أمحمد بوقرة - بومرداس", keys: ["eco", "law", "tech", "science"] },
+            { id: "tipaza", name: "المركز الجامعي عبد الله مرسلي - تيبازة", keys: ["eco", "law", "science", "letters", "humanities"] },
+            { id: "ain_temouchent", name: "جامعة بلحاج بوشعيب - عين تموشنت", keys: ["eco", "law", "tech", "science", "letters"] },
+            { id: "relizane", name: "جامعة أحمد زبانة - غليزان", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "tissemsilt", name: "جامعة أحمد بن يحيى الونشريسي - تيسمسيلت", keys: ["eco", "law", "tech", "science", "letters"] },
+            { id: "ain_defla", name: "جامعة الجيلالي بونعامة - خميس مليانة", keys: ["eco", "law", "tech", "science", "letters", "humanities", "sport"] },
+            { id: "bba", name: "جامعة محمد البشير الإبراهيمي - برج بوعريريج", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "jijel", name: "جامعة محمد الصديق بن يحيى - جيجل", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "skikda", name: "جامعة 20 أوت 1955 - سكيكدة", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "guelma", name: "جامعة 8 ماي 1945 - قالمة", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "souk_ahras", name: "جامعة محمد الشريف مساعدية - سوق أهراس", keys: ["eco", "law", "tech", "science", "letters", "humanities", "sport"] },
+            { id: "eltarf", name: "جامعة الشاذلي بن جديد - الطارف", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "tebessa", name: "جامعة العربي التبسي - تبسة", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "oum_el_bouaghi", name: "جامعة العربي بن مهيدي - أم البواقي", keys: ["eco", "law", "tech", "science", "letters", "humanities", "sport"] },
+            { id: "khenchela", name: "جامعة عباس لغرور - خنشلة", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "mila", name: "المركز الجامعي عبد الحفيظ بوالصوف - ميلة", keys: ["eco", "law", "tech", "science", "letters"] },
+            { id: "eloued", name: "جامعة الشهيد حمه لخضر - الوادي", keys: ["eco", "law", "tech", "science", "letters", "humanities", "islam"] },
+            { id: "ghardaia", name: "جامعة غرداية", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "adrar", name: "جامعة أحمد دراية - أدرار", keys: ["eco", "law", "tech", "science", "letters", "humanities", "islam"] },
+            { id: "tamanrasset", name: "جامعة أمين العقال الحاج موسى أق أخاموك - تمنراست", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "elbayadh", name: "المركز الجامعي نور البشير - البيض", keys: ["eco", "law", "tech", "science", "letters", "humanities"] },
+            { id: "tindouf", name: "المركز الجامعي علي كافي - تندوف", keys: ["eco", "law", "science", "letters"] },
+            { id: "illizi", name: "المركز الجامعي المقاوم الشيخ أمود بن المختار - إليزي", keys: ["eco", "law", "science", "letters"] },
+            { id: "aflou", name: "المركز الجامعي الشريف بوشوشة - آفلو", keys: ["eco", "law", "science", "letters"] },
+            { id: "barika", name: "المركز الجامعي سي الحواس - بريكة", keys: ["eco", "law", "science", "letters"] },
+            { id: "maghnia", name: "المركز الجامعي مغنية", keys: ["eco", "law", "tech", "letters"] }
+        ];
+
+        (function initUniversitiesSelect() {
+            const univSelect = document.getElementById('res-university');
+            if (!univSelect) return;
+            ALGERIAN_UNIVERSITIES.forEach(u => {
+                const opt = document.createElement('option');
+                opt.value = u.id;
+                opt.textContent = u.name;
+                univSelect.appendChild(opt);
+            });
+        })();
+
+        function handleUniversityChange() {
+            const univSelect = document.getElementById('res-university');
+            const facSelect = document.getElementById('res-faculty');
+            const specSelect = document.getElementById('res-specialty');
+            const selectedUniv = ALGERIAN_UNIVERSITIES.find(u => u.id === univSelect.value);
+
+            facSelect.innerHTML = '<option value="" disabled selected>اختر الكلية / المعهد...</option>';
+            specSelect.innerHTML = '<option value="" disabled selected>اختر الكلية أولاً...</option>';
+            specSelect.disabled = true;
+
+            if (!selectedUniv) {
+                facSelect.disabled = true;
+                return;
+            }
+
+            selectedUniv.keys.forEach(key => {
+                const fac = FACULTIES_TEMPLATES[key];
+                if (fac) {
+                    const opt = document.createElement('option');
+                    opt.value = key;
+                    opt.textContent = fac.name;
+                    facSelect.appendChild(opt);
+                }
+            });
+            facSelect.disabled = false;
+        }
+
+        function handleFacultyChange() {
+            const facSelect = document.getElementById('res-faculty');
+            const specSelect = document.getElementById('res-specialty');
+            const facData = FACULTIES_TEMPLATES[facSelect.value];
+
+            specSelect.innerHTML = '<option value="" disabled selected>اختر التخصص...</option>';
+            if (!facData) {
+                specSelect.disabled = true;
+                return;
+            }
+
+            facData.specialties.forEach(spec => {
+                const opt = document.createElement('option');
+                opt.value = spec;
+                opt.textContent = spec;
+                specSelect.appendChild(opt);
+            });
+            specSelect.disabled = false;
+        }
+
+        /* ======================================================================
+           إدارة أعضاء الفوج الديناميكية في قسم البحوث الجامعية
+           ====================================================================== */
+        function addGroupMemberField() {
+            const container = document.getElementById('res-members-list');
+            if (!container) return;
+            const index = container.querySelectorAll('.member-row').length + 1;
+            const row = document.createElement('div');
+            row.className = 'member-row';
+            row.innerHTML = `
+                <input type="text" name="group_member[]" class="f-input" required placeholder="الاسم واللقب للعضو ${index}">
+                <button type="button" class="btn-remove-member" onclick="removeGroupMemberField(this)" title="حذف العضو">
+                    <i class="fa-solid fa-trash-can"></i> حذف
+                </button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeGroupMemberField(btn) {
+            const row = btn.closest('.member-row');
+            if (row) row.remove();
+            const rows = document.querySelectorAll('#res-members-list .member-row input');
+            rows.forEach((inp, idx) => {
+                inp.placeholder = idx === 0
+                    ? 'الاسم واللقب للعضو 1 (اختياري إذا كان البحث فردياً)'
+                    : `الاسم واللقب للعضو ${idx + 1}`;
+            });
+        }
+
+        function selectResearchFormat(labelEl) {
+            document.querySelectorAll('#res-format-group .format-radio-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            labelEl.classList.add('selected');
+            const radio = labelEl.querySelector('input[type="radio"]');
+            if (radio) radio.checked = true;
+        }
 
         /* ======================================================================
            إدارة مؤقت 72 ساعة والتراجع عن الطلبات (72h Timer & Request Withdrawal)
@@ -2279,6 +2848,17 @@
                 timerStatusId: 'train-timer-status',
                 withdrawBtnId: 'train-withdraw-btn',
                 labelAr: 'طلب التسجيل في الدورات التكوينية'
+            },
+            research: {
+                submittedKey: 'khbsr_research_submitted',
+                startKey: 'khbsr_research_start_ts',
+                metaKey: 'khbsr_research_meta',
+                formId: 'research-form',
+                successId: 'research-success-msg',
+                timerDisplayId: 'res-timer-display',
+                timerStatusId: 'res-timer-status',
+                withdrawBtnId: 'res-withdraw-btn',
+                labelAr: 'طلب إعداد وتنسيق بحث جامعي'
             }
         };
 
@@ -2344,9 +2924,13 @@
                 }
                 if (withdrawBtn) {
                     withdrawBtn.disabled = false;
-                    withdrawBtn.innerHTML = type === 'app'
-                        ? '<i class="fa-solid fa-rotate-left"></i> تراجع عن طلب المشروع'
-                        : '<i class="fa-solid fa-rotate-left"></i> تراجع عن طلب التسجيل';
+                    if (type === 'app') {
+                        withdrawBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> تراجع عن طلب المشروع';
+                    } else if (type === 'research') {
+                        withdrawBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> تراجع عن طلب البحث';
+                    } else {
+                        withdrawBtn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> تراجع عن طلب التسجيل';
+                    }
                 }
             }
         }
@@ -2354,6 +2938,7 @@
         setInterval(() => {
             updateSingleTimer('app');
             updateSingleTimer('training');
+            updateSingleTimer('research');
         }, 1000);
 
         async function withdrawRequest(type) {
@@ -2401,9 +2986,105 @@
             const formEl = document.getElementById(cfg.formId);
             if (formEl) formEl.reset();
 
+            if (type === 'research') {
+                const facSelect = document.getElementById('res-faculty');
+                const specSelect = document.getElementById('res-specialty');
+                const membersList = document.getElementById('res-members-list');
+                if (facSelect) {
+                    facSelect.innerHTML = '<option value="" disabled selected>اختر الجامعة أولاً...</option>';
+                    facSelect.disabled = true;
+                }
+                if (specSelect) {
+                    specSelect.innerHTML = '<option value="" disabled selected>اختر الكلية أولاً...</option>';
+                    specSelect.disabled = true;
+                }
+                if (membersList) {
+                    membersList.innerHTML = `<div class="member-row"><input type="text" name="group_member[]" class="f-input" placeholder="الاسم واللقب للعضو 1 (اختياري إذا كان البحث فردياً)"></div>`;
+                }
+                const cards = document.querySelectorAll('#res-format-group .format-radio-card');
+                cards.forEach((c, idx) => c.classList.toggle('selected', idx === 0));
+            }
+
             if (btn) btn.disabled = false;
             syncRequestViews();
             pushNotify('تم التراجع عن الطلب وإلغاؤه بنجاح.');
+        }
+
+        async function handleResearchSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('res-submit-btn');
+            btn.disabled = true;
+
+            const studentName = document.getElementById('res-student-name').value.trim();
+            const supervisorName = document.getElementById('res-supervisor-name').value.trim();
+            const email = document.getElementById('res-email').value.trim();
+            const phone = document.getElementById('res-phone').value.trim();
+
+            const univSelect = document.getElementById('res-university');
+            const facSelect = document.getElementById('res-faculty');
+            const specSelect = document.getElementById('res-specialty');
+
+            const universityName = univSelect.options[univSelect.selectedIndex]?.text || '';
+            const facultyName = facSelect.options[facSelect.selectedIndex]?.text || '';
+            const specialtyName = specSelect.value || '';
+
+            const memberInputs = Array.from(document.querySelectorAll('#res-members-list input[name="group_member[]"]'));
+            const members = memberInputs.map(inp => inp.value.trim()).filter(Boolean);
+            const membersFormatted = members.length > 0
+                ? members.map((m, i) => `  ${i + 1}. ${m}`).join('\n')
+                : '  لا يوجد أعضاء إضافيون (بحث فردي)';
+
+            const topic = document.getElementById('res-topic').value.trim();
+            const formatRadio = document.querySelector('input[name="delivery_format"]:checked');
+            const deliveryFormat = formatRadio ? formatRadio.value : 'ملف PDF فقط';
+            const deliveryDate = document.getElementById('res-delivery-date').value;
+            const notes = document.getElementById('res-notes').value.trim();
+
+            const payload = {
+                access_key: "ed8a490e-486c-4f87-8ed7-1ab4bc8bae18",
+                subject: "طلب إعداد بحث جامعي جديد - KHBSR",
+                name: studentName,
+                email: email,
+                message: `نوع الطلب: طلب إعداد وتنسيق بحث جامعي\n` +
+                         `الاسم واللقب (الطالب مقدم الطلب): ${studentName}\n` +
+                         `اسم الأستاذ المشرف: ${supervisorName}\n` +
+                         `البريد الإلكتروني: ${email}\n` +
+                         `رقم الهاتف: ${phone}\n` +
+                         `----------------------------------------\n` +
+                         `الجامعة: ${universityName}\n` +
+                         `الكلية: ${facultyName}\n` +
+                         `التخصص: ${specialtyName}\n` +
+                         `----------------------------------------\n` +
+                         `أعضاء الفوج:\n${membersFormatted}\n` +
+                         `----------------------------------------\n` +
+                         `عنوان البحث: ${topic}\n` +
+                         `صيغة العرض/التسليم المطلوبة: ${deliveryFormat}\n` +
+                         `التاريخ المحدد لتسليم البحث: ${deliveryDate}\n` +
+                         `ملاحظات إضافية: ${notes || 'لا توجد'}`
+            };
+
+            try {
+                const res = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                if (!result.success) throw new Error(result.message || "Web3Forms Error");
+
+                localStorage.setItem('khbsr_research_submitted', 'true');
+                localStorage.setItem('khbsr_research_start_ts', String(Date.now()));
+                localStorage.setItem('khbsr_research_meta', JSON.stringify({ name: studentName, email, phone }));
+                syncRequestViews();
+                pushNotify('تم إرسال طلب البحث الجامعي بنجاح! بدأ مؤقت 72 ساعة.');
+            } catch (err) {
+                pushNotify('حدث خطأ أثناء إرسال طلب البحث.', true);
+            } finally {
+                btn.disabled = false;
+            }
         }
 
         /* ======================================================================
@@ -2642,7 +3323,7 @@
             el.classList.add('active');
             if (id === 'modal-accounting') renderAccountingUnits();
             if (id === 'modal-auth') syncAuthState();
-            if (id === 'modal-training' || id === 'modal-app-request') {
+            if (id === 'modal-training' || id === 'modal-app-request' || id === 'modal-research') {
                 syncRequestViews();
             }
         }
